@@ -4,3 +4,8 @@ __pycache__/
 data/raw/
 data/processed/
 models/
+
+# Tokens y credenciales locales
+.spotifycache
+.cache
+.env
