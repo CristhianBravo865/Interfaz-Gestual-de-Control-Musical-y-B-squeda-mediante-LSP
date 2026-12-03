@@ -7,7 +7,7 @@ from pathlib import Path
 # ---------------------------
 # CONFIG RUTA ABSOLUTA!!!!!!
 # ---------------------------
-MODEL_PATH = r"C:\Users\Matías\Desktop\Proyecto AC\src\data_collection\hand_landmarker\float16\hand_landmarker.task"
+MODEL_PATH = Path(__file__).resolve().parent / "hand_landmarker" / "float16" / "hand_landmarker.task"
 # ---------------------------
 
 def load_detector(model_path):
@@ -32,7 +32,7 @@ def mp_image_from_frame(frame):
     return mp.Image(image_format=mp.ImageFormat.SRGB, data=frame_rgb)
 
 def ensure_paths(letter):
-    base = Path("data/raw")
+    base = Path(__file__).resolve().parent / "data" / "raw"
     imgs_dir = base / letter
     imgs_dir.mkdir(parents=True, exist_ok=True)
     csv_path = base / f"{letter}.csv"
