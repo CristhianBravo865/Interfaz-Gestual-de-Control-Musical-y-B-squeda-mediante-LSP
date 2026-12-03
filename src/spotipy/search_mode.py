@@ -6,6 +6,7 @@ import time
 import pyttsx3 
 import threading
 import queue
+from pathlib import Path
 
 from spotify_auth import get_spotify_client
 from difflib import SequenceMatcher
@@ -34,8 +35,9 @@ state = STATE_MAIN
 # ===============================
 # RUTAS
 # ===============================
-MODEL_PATH = r"C:\Users\Matías\Desktop\Proyecto AC\src\data_collection\hand_landmarker\float16\hand_landmarker.task"
-TRAINED_MODEL_PATH = r"C:\Users\Matías\Desktop\Proyecto AC\src\training\trained_model.pkl"
+SRC_DIR = Path(__file__).resolve().parents[1]
+MODEL_PATH = SRC_DIR / "data_collection" / "hand_landmarker" / "float16" / "hand_landmarker.task"
+TRAINED_MODEL_PATH = SRC_DIR / "training" / "trained_model.pkl"
 
 # ===============================
 # MODELO
