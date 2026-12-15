@@ -1,6 +1,15 @@
 # Interfaz gestual de control musical y búsqueda mediante LSP
 
+![Python 3.10–3.12](https://img.shields.io/badge/python-3.10%E2%80%933.12-3776ab)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-HandLandmarker-0097a7)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-Random%20Forest-f7931e)
+![Exactitud 99.1 %](https://img.shields.io/badge/exactitud-99.1%25-2e7d32)
+
 Controla Spotify con gestos de la mano y busca canciones deletreándolas con el alfabeto de la Lengua de Señas Peruana (LSP). Usa visión por computadora y un clasificador de machine learning para ofrecer una forma de interactuar con la música sin voz, sin teclado y sin pantalla táctil.
+
+![Los seis gestos de control detectados por el sistema: play o pausa, siguiente, anterior, subir volumen, bajar volumen y modo búsqueda, con los 21 puntos de la mano dibujados](docs/img/gestos.jpg)
+
+*Los 21 puntos que detecta MediaPipe y la seña que reconoce el modelo entrenado, sobre fotos del propio dataset. Cada gesto se traduce en un comando de Spotify.*
 
 ## Qué hace
 
@@ -17,11 +26,19 @@ El programa funciona como una máquina de estados que separa los comandos de rep
 3. **Clasificación:** un modelo Random Forest, entrenado con capturas propias de cada letra y gesto, identifica la seña.
 4. **Acción:** según el estado del programa, la seña se convierte en un comando de reproducción o en una letra de la búsqueda, que se envía a Spotify mediante su API web.
 
+En el modo búsqueda, cada letra del alfabeto LSP se agrega al texto que se buscará en Spotify:
+
+![La palabra MÚSICA deletreada con el alfabeto de la Lengua de Señas Peruana, letra por letra, con la predicción del modelo debajo de cada foto](docs/img/letras.jpg)
+
+## Precisión
+
+El dataset es propio: 200 capturas por clase de 25 letras del alfabeto LSP y 6 gestos de control, 6200 muestras en total. Con la partición que usa `train_model.py` (80 % entrenamiento, 20 % prueba), el modelo incluido acierta **99.1 %** de las 1240 muestras de prueba.
+
 ## Tecnologías
 
 | Área | Herramientas |
 |---|---|
-| Lenguaje | Python 3.10 |
+| Lenguaje | Python 3.10 a 3.12 |
 | Visión por computadora | MediaPipe (HandLandmarker), OpenCV |
 | Machine learning | scikit-learn (Random Forest), pandas, NumPy |
 | Integración | Spotipy (Spotify Web API) |
@@ -29,7 +46,7 @@ El programa funciona como una máquina de estados que separa los comandos de rep
 
 ## Requisitos
 
-- Python 3.10 o superior
+- Python 3.10, 3.11 o 3.12
 - Una cámara web (se recomienda 720p a 30 fps)
 - Una cuenta de Spotify Premium, necesaria para controlar la reproducción desde la API
 
@@ -77,7 +94,7 @@ python src/spotipy/search_mode.py
 src/
 ├── data_collection/
 │   ├── capture_letter.py      # captura de ejemplos y guardado de puntos normalizados en CSV
-│   ├── data/raw/              # dataset: un CSV por letra o gesto
+│   ├── data/raw/              # dataset: un CSV de puntos y 200 fotos por letra o gesto
 │   └── hand_landmarker/       # modelo de detección de manos de MediaPipe
 ├── training/
 │   ├── train_model.py         # entrenamiento del Random Forest
